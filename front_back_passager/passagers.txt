@@ -1,0 +1,5 @@
+12345678;ben ali;mohamed;1;1;2000;Homme;Tunisienne;med@gmail.com;22000000;tunis;0;0;0;0;
+100000;a;b;1;1;2000;Homme;Tunisienne;a@gmail.com;10000000;tunis;0;0;0;0;
+120000;a2;b2;1;1;2000;Homme;Tunisienne;a2@gmail.com;12000000;tunis;0;0;0;1;retard
+123000;a3;b3;1;1;2000;Homme;Tunisienne;a3@gmail.com;12300000;tunis;0;0;0;0;
+999999;ahmed;Mostfa;1;1;2000;Homme;Tunisienne;ahmedmostfa@gmail.com;90000000;Grombalia;0;0;0;0;

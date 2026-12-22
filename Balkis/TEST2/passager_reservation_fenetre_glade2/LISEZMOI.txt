@@ -1,0 +1,64 @@
+FENETRE PASSAGER - RESERVATIONS (Glade 2 / libglade, GTK2)
+==========================================================
+Fenetre : XYwinPassagerReservation  (1400 x 860, non redimensionnable, visible = False)
+
+OUVRIR
+  glade-2 glade/XYwinPassagerReservation.glade
+  puis double-clic sur la fenetre dans le panneau Projet. Ne pas utiliser "Generer le code".
+
+IMAGE DE FOND
+  La fenetre est un GtkFixed (fixed_fond) qui contient :
+    - img_fond      : GtkImage en (0,0), pixbuf = fond_passager.png (1400 x 860, eclaircie)
+    - box_principal : toute la mise en page, par-dessus
+  fond_passager.png doit rester DANS LE MEME DOSSIER que XYwinPassagerReservation.glade (chemin relatif).
+  Pour changer l'image : cliquer sur img_fond (panneau Hierarchie) > fenetre Proprietes >
+  onglet Widget > champ "Icone" > bouton "..." > choisir l'image (1400 x 860 px, claire).
+  fond_passager_sans_voile.png : meme image sans voile (texte noir moins lisible).
+
+CHARGER EN C
+  GladeXML *xml = glade_xml_new("glade/XYwinPassagerReservation.glade", "XYwinPassagerReservation", NULL);
+  glade_xml_signal_autoconnect(xml);
+  GtkWidget *win = glade_xml_get_widget(xml, "XYwinPassagerReservation");
+  gtk_widget_show_all(win);
+  Compiler : gcc ... $(pkg-config --cflags --libs gtk+-2.0 libglade-2.0) -export-dynamic
+
+DEUX PARTIES
+  GAUCHE  "Mes reservations : consulter, modifier, annuler"
+          radio_toutes / radio_a_venir / radio_annulees  (groupe unique)
+          treeview_mes_reservations : 0 reference, 1 vol, 2 depart, 3 classe, 4 total, 5 statut, 6 couleur
+          Modification : seuls entry_m_siege, check_m_repas + combo_m_repas, check_m_pmr,
+          check_m_bagage + spin_m_bagages sont modifiables.
+          entry_m_vol / entry_m_classe / entry_m_nb_passagers / entry_m_date : lecture seule,
+          remplis en C au clic sur une ligne (signal cursor_changed).
+          Ecart de prix : lbl_m_ancien_total, lbl_m_nouveau_total, lbl_m_supplement
+          Annulation    : lbl_m_delai, lbl_m_remboursement, btn_annuler_resa
+  DROITE  "Nouvelle reservation et paiement" (zone defilante)
+          1 Vol      : entry_depart, entry_destination (ville ou code IATA, vide = pas de filtre), entry_date_vol (jj/mm/aaaa ; vide = pas de filtre sur la date), btn_rechercher_vol,
+                       treeview_vols : 0 vol, 1 trajet, 2 date, 3 depart, 4 arrivee, 5 duree, 6 places, 7 tarif
+                       lbl_vol_selectionne, lbl_conflit (use_markup : vert / rouge)
+          2 Details  : entry_n_passager et entry_n_date (lecture seule, automatiques),
+                       combo_n_classe, spin_n_nb_passagers, entry_n_siege
+          3 Services : check_n_repas + combo_n_repas, check_n_pmr, check_n_bagage + spin_n_bagages,
+                       detail du prix lbl_n_vol_classe / lbl_n_services / lbl_n_remise / lbl_n_total / lbl_n_points,
+                       btn_calculer
+          4 Paiement par carte (SIMULE) : entry_p_montant (lecture seule), entry_p_titulaire,
+                       entry_p_numero, entry_p_expiration, entry_p_cvv (masque), btn_confirmer_payer, btn_vider_champs
+  BAS     btn_retour (pas de barre d'etat)
+
+INDICES DES COMBOS (identiques a reservation.h)
+  combo_n_classe / entry_m_classe : 0 Economique, 1 Affaires, 2 Premiere
+  combo_*_repas                   : 0 Vegetarien, 1 Halal, 2 Sans gluten, 3 Enfant, 4 Diabetique
+  Les combos sont vides a l'ouverture : gtk_combo_box_set_active(combo, 0) en C.
+
+LABELS REMPLIS PAR LE CODE (texte par defaut "—")
+  lbl_passager_connecte, lbl_niveau_fidelite, lbl_points_fidelite  (a la connexion)
+  lbl_resa_selectionnee   (clic sur une reservation)
+  lbl_vol_selectionne, lbl_conflit   (clic sur un vol ; conflit = rouge/vert avec gtk_label_set_markup)
+  Les fenetres de message (conflit, confirmation d'annulation, supplement a payer) sont creees en C.
+
+SIGNAUX (a ecrire dans callbacks.c ; libglade ne fait qu'un avertissement s'ils manquent)
+  on_btn_*_clicked, on_radio_*_toggled, on_check_m_*_toggled,
+  on_treeview_mes_reservations_cursor_changed, on_treeview_vols_cursor_changed
+
+REGLES
+  Modification autorisee jusqu'a 24 h avant le depart. Remboursement : > 48 h 100 %, 24-48 h 50 %, < 24 h 0 %.

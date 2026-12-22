@@ -1,0 +1,3351 @@
+<?xml version="1.0" standalone="no"?> <!--*- mode: xml -*-->
+<!DOCTYPE glade-interface SYSTEM "http://glade.gnome.org/glade-2.0.dtd">
+
+<glade-interface>
+
+<widget class="GtkWindow" id="XYwinAdminReservation">
+  <property name="title" translatable="yes">Gestion des réservations</property>
+  <property name="type">GTK_WINDOW_TOPLEVEL</property>
+  <property name="window_position">GTK_WIN_POS_CENTER</property>
+  <property name="modal">False</property>
+  <property name="default_width">1400</property>
+  <property name="default_height">860</property>
+  <property name="resizable">False</property>
+  <property name="destroy_with_parent">False</property>
+  <property name="decorated">True</property>
+  <property name="skip_taskbar_hint">False</property>
+  <property name="skip_pager_hint">False</property>
+  <property name="type_hint">GDK_WINDOW_TYPE_HINT_NORMAL</property>
+  <property name="gravity">GDK_GRAVITY_NORTH_WEST</property>
+  <property name="focus_on_map">True</property>
+  <property name="urgency_hint">False</property>
+
+  <child>
+    <widget class="GtkFixed" id="fixed_fond">
+      <property name="visible">True</property>
+
+      <child>
+	<widget class="GtkImage" id="img_fond">
+	  <property name="width_request">0</property>
+	  <property name="height_request">0</property>
+	  <property name="visible">True</property>
+	  <property name="pixbuf">fond_passager_sans_voile.png</property>
+	  <property name="xalign">0</property>
+	  <property name="yalign">0</property>
+	  <property name="xpad">0</property>
+	  <property name="ypad">0</property>
+	</widget>
+	<packing>
+	  <property name="x">0</property>
+	  <property name="y">0</property>
+	</packing>
+      </child>
+
+      <child>
+	<widget class="GtkVBox" id="box_principal">
+	  <property name="border_width">12</property>
+	  <property name="width_request">1400</property>
+	  <property name="height_request">860</property>
+	  <property name="visible">True</property>
+	  <property name="homogeneous">False</property>
+	  <property name="spacing">10</property>
+
+	  <child>
+	    <widget class="GtkLabel" id="lbl_titre">
+	      <property name="visible">True</property>
+	      <property name="label" translatable="yes">&lt;span size=&quot;x-large&quot; weight=&quot;bold&quot; foreground=&quot;white&quot;&gt;GESTION DES RÉSERVATIONS&lt;/span&gt;</property>
+	      <property name="use_underline">False</property>
+	      <property name="use_markup">True</property>
+	      <property name="justify">GTK_JUSTIFY_LEFT</property>
+	      <property name="wrap">False</property>
+	      <property name="selectable">False</property>
+	      <property name="xalign">0.5</property>
+	      <property name="yalign">0.5</property>
+	      <property name="xpad">0</property>
+	      <property name="ypad">0</property>
+	      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+	      <property name="width_chars">-1</property>
+	      <property name="single_line_mode">False</property>
+	      <property name="angle">0</property>
+	    </widget>
+	    <packing>
+	      <property name="padding">0</property>
+	      <property name="expand">False</property>
+	      <property name="fill">True</property>
+	    </packing>
+	  </child>
+
+	  <child>
+	    <widget class="GtkHBox" id="box_centre">
+	      <property name="visible">True</property>
+	      <property name="homogeneous">True</property>
+	      <property name="spacing">4</property>
+
+	      <child>
+		<widget class="GtkFrame" id="frame_form">
+		  <property name="visible">True</property>
+		  <property name="label_xalign">0</property>
+		  <property name="label_yalign">0.5</property>
+		  <property name="shadow_type">GTK_SHADOW_NONE</property>
+
+		  <child>
+		    <widget class="GtkViewport" id="frame_form_fond">
+		      <property name="visible">True</property>
+		      <property name="shadow_type">GTK_SHADOW_NONE</property>
+
+		      <child>
+			<widget class="GtkAlignment" id="frame_form_al">
+			  <property name="visible">True</property>
+			  <property name="xalign">0.5</property>
+			  <property name="yalign">0.5</property>
+			  <property name="xscale">1</property>
+			  <property name="yscale">1</property>
+			  <property name="top_padding">8</property>
+			  <property name="bottom_padding">8</property>
+			  <property name="left_padding">14</property>
+			  <property name="right_padding">0</property>
+
+			  <child>
+			    <widget class="GtkScrolledWindow" id="scroll_form">
+			      <property name="visible">True</property>
+			      <property name="can_focus">True</property>
+			      <property name="hscrollbar_policy">GTK_POLICY_NEVER</property>
+			      <property name="vscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+			      <property name="shadow_type">GTK_SHADOW_NONE</property>
+			      <property name="window_placement">GTK_CORNER_TOP_LEFT</property>
+
+			      <child>
+				<widget class="GtkViewport" id="viewport_form">
+				  <property name="visible">True</property>
+				  <property name="shadow_type">GTK_SHADOW_NONE</property>
+
+				  <child>
+				    <widget class="GtkVBox" id="box_form">
+				      <property name="visible">True</property>
+				      <property name="homogeneous">False</property>
+				      <property name="spacing">12</property>
+
+				      <child>
+					<widget class="GtkFrame" id="frame_resa">
+					  <property name="visible">True</property>
+					  <property name="label_xalign">0</property>
+					  <property name="label_yalign">0.5</property>
+					  <property name="shadow_type">GTK_SHADOW_NONE</property>
+
+					  <child>
+					    <widget class="GtkAlignment" id="frame_resa_al">
+					      <property name="visible">True</property>
+					      <property name="xalign">0.5</property>
+					      <property name="yalign">0.5</property>
+					      <property name="xscale">1</property>
+					      <property name="yscale">1</property>
+					      <property name="top_padding">8</property>
+					      <property name="bottom_padding">8</property>
+					      <property name="left_padding">14</property>
+					      <property name="right_padding">0</property>
+
+					      <child>
+						<widget class="GtkVBox" id="box_resa">
+						  <property name="visible">True</property>
+						  <property name="homogeneous">False</property>
+						  <property name="spacing">10</property>
+
+						  <child>
+						    <widget class="GtkHBox" id="hbox2">
+						      <property name="visible">True</property>
+						      <property name="homogeneous">True</property>
+						      <property name="spacing">12</property>
+
+						      <child>
+							<widget class="GtkVBox" id="vbox1">
+							  <property name="visible">True</property>
+							  <property name="homogeneous">False</property>
+							  <property name="spacing">4</property>
+
+							  <child>
+							    <widget class="GtkLabel" id="label1">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes">&lt;small&gt;Référence&lt;/small&gt;</property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">True</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+
+							  <child>
+							    <widget class="GtkEntry" id="entry_ref">
+							      <property name="visible">True</property>
+							      <property name="editable">False</property>
+							      <property name="visibility">True</property>
+							      <property name="max_length">11</property>
+							      <property name="text" translatable="yes"></property>
+							      <property name="has_frame">True</property>
+							      <property name="invisible_char">•</property>
+							      <property name="activates_default">False</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">True</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+
+						      <child>
+							<widget class="GtkVBox" id="vbox2">
+							  <property name="visible">True</property>
+							  <property name="homogeneous">False</property>
+							  <property name="spacing">4</property>
+
+							  <child>
+							    <widget class="GtkLabel" id="label4">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes">&lt;small&gt;Date de réservation (jj / mm / aaaa)&lt;/small&gt;</property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">True</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+
+							  <child>
+							    <widget class="GtkHBox" id="hbox1">
+							      <property name="visible">True</property>
+							      <property name="homogeneous">False</property>
+							      <property name="spacing">4</property>
+
+							      <child>
+								<widget class="GtkSpinButton" id="spin_resa_jour">
+								  <property name="visible">True</property>
+								  <property name="can_focus">True</property>
+								  <property name="climb_rate">1</property>
+								  <property name="digits">0</property>
+								  <property name="numeric">False</property>
+								  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
+								  <property name="snap_to_ticks">False</property>
+								  <property name="wrap">False</property>
+								  <property name="adjustment">1 1 31 1 5 0</property>
+								</widget>
+								<packing>
+								  <property name="padding">0</property>
+								  <property name="expand">False</property>
+								  <property name="fill">True</property>
+								</packing>
+							      </child>
+
+							      <child>
+								<widget class="GtkLabel" id="label2">
+								  <property name="visible">True</property>
+								  <property name="label" translatable="yes">/</property>
+								  <property name="use_underline">False</property>
+								  <property name="use_markup">False</property>
+								  <property name="justify">GTK_JUSTIFY_LEFT</property>
+								  <property name="wrap">False</property>
+								  <property name="selectable">False</property>
+								  <property name="xalign">0</property>
+								  <property name="yalign">0.5</property>
+								  <property name="xpad">0</property>
+								  <property name="ypad">0</property>
+								  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+								  <property name="width_chars">-1</property>
+								  <property name="single_line_mode">False</property>
+								  <property name="angle">0</property>
+								</widget>
+								<packing>
+								  <property name="padding">0</property>
+								  <property name="expand">False</property>
+								  <property name="fill">True</property>
+								</packing>
+							      </child>
+
+							      <child>
+								<widget class="GtkSpinButton" id="spin_resa_mois">
+								  <property name="visible">True</property>
+								  <property name="can_focus">True</property>
+								  <property name="climb_rate">1</property>
+								  <property name="digits">0</property>
+								  <property name="numeric">False</property>
+								  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
+								  <property name="snap_to_ticks">False</property>
+								  <property name="wrap">False</property>
+								  <property name="adjustment">1 1 12 1 5 0</property>
+								</widget>
+								<packing>
+								  <property name="padding">0</property>
+								  <property name="expand">False</property>
+								  <property name="fill">True</property>
+								</packing>
+							      </child>
+
+							      <child>
+								<widget class="GtkLabel" id="label3">
+								  <property name="visible">True</property>
+								  <property name="label" translatable="yes">/</property>
+								  <property name="use_underline">False</property>
+								  <property name="use_markup">False</property>
+								  <property name="justify">GTK_JUSTIFY_LEFT</property>
+								  <property name="wrap">False</property>
+								  <property name="selectable">False</property>
+								  <property name="xalign">0</property>
+								  <property name="yalign">0.5</property>
+								  <property name="xpad">0</property>
+								  <property name="ypad">0</property>
+								  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+								  <property name="width_chars">-1</property>
+								  <property name="single_line_mode">False</property>
+								  <property name="angle">0</property>
+								</widget>
+								<packing>
+								  <property name="padding">0</property>
+								  <property name="expand">False</property>
+								  <property name="fill">True</property>
+								</packing>
+							      </child>
+
+							      <child>
+								<widget class="GtkSpinButton" id="spin_resa_annee">
+								  <property name="visible">True</property>
+								  <property name="can_focus">True</property>
+								  <property name="climb_rate">1</property>
+								  <property name="digits">0</property>
+								  <property name="numeric">False</property>
+								  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
+								  <property name="snap_to_ticks">False</property>
+								  <property name="wrap">False</property>
+								  <property name="adjustment">2026 2020 2100 1 10 0</property>
+								</widget>
+								<packing>
+								  <property name="padding">0</property>
+								  <property name="expand">False</property>
+								  <property name="fill">True</property>
+								</packing>
+							      </child>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">True</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+						    </widget>
+						    <packing>
+						      <property name="padding">0</property>
+						      <property name="expand">False</property>
+						      <property name="fill">True</property>
+						    </packing>
+						  </child>
+
+						  <child>
+						    <widget class="GtkHBox" id="hbox5">
+						      <property name="visible">True</property>
+						      <property name="homogeneous">True</property>
+						      <property name="spacing">12</property>
+
+						      <child>
+							<widget class="GtkVBox" id="vbox3">
+							  <property name="visible">True</property>
+							  <property name="homogeneous">False</property>
+							  <property name="spacing">4</property>
+
+							  <child>
+							    <widget class="GtkLabel" id="label5">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes">&lt;small&gt;ID passager&lt;/small&gt;</property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">True</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+
+							  <child>
+							    <widget class="GtkHBox" id="hbox3">
+							      <property name="visible">True</property>
+							      <property name="homogeneous">False</property>
+							      <property name="spacing">6</property>
+
+							      <child>
+								<widget class="GtkEntry" id="entry_id_passager">
+								  <property name="visible">True</property>
+								  <property name="can_focus">True</property>
+								  <property name="editable">True</property>
+								  <property name="visibility">True</property>
+								  <property name="max_length">11</property>
+								  <property name="text" translatable="yes"></property>
+								  <property name="has_frame">True</property>
+								  <property name="invisible_char">•</property>
+								  <property name="activates_default">False</property>
+								</widget>
+								<packing>
+								  <property name="padding">0</property>
+								  <property name="expand">True</property>
+								  <property name="fill">True</property>
+								</packing>
+							      </child>
+
+							      <child>
+								<widget class="GtkButton" id="btn_chercher_passager">
+								  <property name="visible">True</property>
+								  <property name="can_focus">True</property>
+								  <property name="label" translatable="yes">Chercher</property>
+								  <property name="use_underline">True</property>
+								  <property name="relief">GTK_RELIEF_NORMAL</property>
+								  <property name="focus_on_click">True</property>
+								  <signal name="clicked" handler="on_btn_chercher_passager_clicked"/>
+								</widget>
+								<packing>
+								  <property name="padding">0</property>
+								  <property name="expand">False</property>
+								  <property name="fill">True</property>
+								</packing>
+							      </child>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+
+							  <child>
+							    <widget class="GtkLabel" id="lbl_nom_passager">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes">—</property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">False</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">True</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+
+						      <child>
+							<widget class="GtkVBox" id="vbox4">
+							  <property name="visible">True</property>
+							  <property name="homogeneous">False</property>
+							  <property name="spacing">4</property>
+
+							  <child>
+							    <widget class="GtkLabel" id="label6">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes">&lt;small&gt;ID vol&lt;/small&gt;</property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">True</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+
+							  <child>
+							    <widget class="GtkHBox" id="hbox4">
+							      <property name="visible">True</property>
+							      <property name="homogeneous">False</property>
+							      <property name="spacing">6</property>
+
+							      <child>
+								<widget class="GtkEntry" id="entry_id_vol">
+								  <property name="visible">True</property>
+								  <property name="can_focus">True</property>
+								  <property name="editable">True</property>
+								  <property name="visibility">True</property>
+								  <property name="max_length">11</property>
+								  <property name="text" translatable="yes"></property>
+								  <property name="has_frame">True</property>
+								  <property name="invisible_char">•</property>
+								  <property name="activates_default">False</property>
+								</widget>
+								<packing>
+								  <property name="padding">0</property>
+								  <property name="expand">True</property>
+								  <property name="fill">True</property>
+								</packing>
+							      </child>
+
+							      <child>
+								<widget class="GtkButton" id="btn_chercher_vol">
+								  <property name="visible">True</property>
+								  <property name="can_focus">True</property>
+								  <property name="label" translatable="yes">Chercher</property>
+								  <property name="use_underline">True</property>
+								  <property name="relief">GTK_RELIEF_NORMAL</property>
+								  <property name="focus_on_click">True</property>
+								  <signal name="clicked" handler="on_btn_chercher_vol_clicked"/>
+								</widget>
+								<packing>
+								  <property name="padding">0</property>
+								  <property name="expand">False</property>
+								  <property name="fill">True</property>
+								</packing>
+							      </child>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+
+							  <child>
+							    <widget class="GtkLabel" id="lbl_info_vol">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes">—</property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">False</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">True</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+						    </widget>
+						    <packing>
+						      <property name="padding">0</property>
+						      <property name="expand">False</property>
+						      <property name="fill">True</property>
+						    </packing>
+						  </child>
+
+						  <child>
+						    <widget class="GtkHBox" id="hbox6">
+						      <property name="visible">True</property>
+						      <property name="homogeneous">True</property>
+						      <property name="spacing">12</property>
+
+						      <child>
+							<widget class="GtkVBox" id="vbox5">
+							  <property name="visible">True</property>
+							  <property name="homogeneous">False</property>
+							  <property name="spacing">4</property>
+
+							  <child>
+							    <widget class="GtkLabel" id="label7">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes">&lt;small&gt;Classe&lt;/small&gt;</property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">True</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+
+							  <child>
+							    <widget class="GtkComboBox" id="combo_classe">
+							      <property name="visible">True</property>
+							      <property name="items" translatable="yes">Économique
+  Affaires
+  Première</property>
+							      <property name="add_tearoffs">False</property>
+							      <property name="focus_on_click">True</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">True</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+
+						      <child>
+							<widget class="GtkVBox" id="vbox6">
+							  <property name="visible">True</property>
+							  <property name="homogeneous">False</property>
+							  <property name="spacing">4</property>
+
+							  <child>
+							    <widget class="GtkLabel" id="label8">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes">&lt;small&gt;Nombre de passagers&lt;/small&gt;</property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">True</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+
+							  <child>
+							    <widget class="GtkSpinButton" id="spin_nb_passagers">
+							      <property name="visible">True</property>
+							      <property name="can_focus">True</property>
+							      <property name="climb_rate">1</property>
+							      <property name="digits">0</property>
+							      <property name="numeric">False</property>
+							      <property name="update_policy">GTK_UPDATE_ALWAYS</property>
+							      <property name="snap_to_ticks">False</property>
+							      <property name="wrap">False</property>
+							      <property name="adjustment">1 1 9 1 1 0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">True</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+
+						      <child>
+							<widget class="GtkVBox" id="vbox7">
+							  <property name="visible">True</property>
+							  <property name="homogeneous">False</property>
+							  <property name="spacing">4</property>
+
+							  <child>
+							    <widget class="GtkLabel" id="label9">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes">&lt;small&gt;Siège(s)&lt;/small&gt;</property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">True</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+
+							  <child>
+							    <widget class="GtkEntry" id="entry_siege">
+							      <property name="visible">True</property>
+							      <property name="can_focus">True</property>
+							      <property name="editable">True</property>
+							      <property name="visibility">True</property>
+							      <property name="max_length">39</property>
+							      <property name="text" translatable="yes"></property>
+							      <property name="has_frame">True</property>
+							      <property name="invisible_char">•</property>
+							      <property name="activates_default">False</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">True</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+						    </widget>
+						    <packing>
+						      <property name="padding">0</property>
+						      <property name="expand">False</property>
+						      <property name="fill">True</property>
+						    </packing>
+						  </child>
+						</widget>
+					      </child>
+					    </widget>
+					  </child>
+
+					  <child>
+					    <widget class="GtkLabel" id="frame_resa_titre">
+					      <property name="visible">True</property>
+					      <property name="label" translatable="yes">&lt;b&gt;1. Réservation&lt;/b&gt;</property>
+					      <property name="use_underline">False</property>
+					      <property name="use_markup">True</property>
+					      <property name="justify">GTK_JUSTIFY_LEFT</property>
+					      <property name="wrap">False</property>
+					      <property name="selectable">False</property>
+					      <property name="xalign">0</property>
+					      <property name="yalign">0.5</property>
+					      <property name="xpad">0</property>
+					      <property name="ypad">0</property>
+					      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					      <property name="width_chars">-1</property>
+					      <property name="single_line_mode">False</property>
+					      <property name="angle">0</property>
+					    </widget>
+					    <packing>
+					      <property name="type">label_item</property>
+					    </packing>
+					  </child>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkFrame" id="frame_services">
+					  <property name="visible">True</property>
+					  <property name="label_xalign">0</property>
+					  <property name="label_yalign">0.5</property>
+					  <property name="shadow_type">GTK_SHADOW_NONE</property>
+
+					  <child>
+					    <widget class="GtkAlignment" id="frame_services_al">
+					      <property name="visible">True</property>
+					      <property name="xalign">0.5</property>
+					      <property name="yalign">0.5</property>
+					      <property name="xscale">1</property>
+					      <property name="yscale">1</property>
+					      <property name="top_padding">8</property>
+					      <property name="bottom_padding">8</property>
+					      <property name="left_padding">14</property>
+					      <property name="right_padding">0</property>
+
+					      <child>
+						<widget class="GtkVBox" id="box_services">
+						  <property name="visible">True</property>
+						  <property name="homogeneous">False</property>
+						  <property name="spacing">10</property>
+
+						  <child>
+						    <widget class="GtkHBox" id="hbox8">
+						      <property name="visible">True</property>
+						      <property name="homogeneous">True</property>
+						      <property name="spacing">12</property>
+
+						      <child>
+							<widget class="GtkFrame" id="frame1">
+							  <property name="visible">True</property>
+							  <property name="label_xalign">0</property>
+							  <property name="label_yalign">0.5</property>
+							  <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
+
+							  <child>
+							    <widget class="GtkAlignment" id="alignment1">
+							      <property name="visible">True</property>
+							      <property name="xalign">0.5</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xscale">1</property>
+							      <property name="yscale">1</property>
+							      <property name="top_padding">6</property>
+							      <property name="bottom_padding">6</property>
+							      <property name="left_padding">8</property>
+							      <property name="right_padding">8</property>
+
+							      <child>
+								<widget class="GtkVBox" id="vbox8">
+								  <property name="visible">True</property>
+								  <property name="homogeneous">False</property>
+								  <property name="spacing">6</property>
+
+								  <child>
+								    <widget class="GtkCheckButton" id="check_repas">
+								      <property name="visible">True</property>
+								      <property name="can_focus">True</property>
+								      <property name="label" translatable="yes">Repas particulier</property>
+								      <property name="use_underline">True</property>
+								      <property name="relief">GTK_RELIEF_NORMAL</property>
+								      <property name="focus_on_click">True</property>
+								      <property name="active">False</property>
+								      <property name="inconsistent">False</property>
+								      <property name="draw_indicator">True</property>
+								    </widget>
+								    <packing>
+								      <property name="padding">0</property>
+								      <property name="expand">False</property>
+								      <property name="fill">True</property>
+								    </packing>
+								  </child>
+
+								  <child>
+								    <widget class="GtkComboBox" id="combo_repas">
+								      <property name="visible">True</property>
+								      <property name="items" translatable="yes">Végétarien
+  Halal
+  Sans gluten
+  Enfant
+  Diabétique</property>
+								      <property name="add_tearoffs">False</property>
+								      <property name="focus_on_click">True</property>
+								    </widget>
+								    <packing>
+								      <property name="padding">0</property>
+								      <property name="expand">False</property>
+								      <property name="fill">True</property>
+								    </packing>
+								  </child>
+								</widget>
+							      </child>
+							    </widget>
+							  </child>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">True</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+
+						      <child>
+							<widget class="GtkFrame" id="frame2">
+							  <property name="visible">True</property>
+							  <property name="label_xalign">0</property>
+							  <property name="label_yalign">0.5</property>
+							  <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
+
+							  <child>
+							    <widget class="GtkAlignment" id="alignment2">
+							      <property name="visible">True</property>
+							      <property name="xalign">0.5</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xscale">1</property>
+							      <property name="yscale">1</property>
+							      <property name="top_padding">6</property>
+							      <property name="bottom_padding">6</property>
+							      <property name="left_padding">8</property>
+							      <property name="right_padding">8</property>
+
+							      <child>
+								<widget class="GtkVBox" id="vbox9">
+								  <property name="visible">True</property>
+								  <property name="homogeneous">False</property>
+								  <property name="spacing">6</property>
+
+								  <child>
+								    <widget class="GtkCheckButton" id="check_pmr">
+								      <property name="visible">True</property>
+								      <property name="can_focus">True</property>
+								      <property name="label" translatable="yes">Assistance PMR</property>
+								      <property name="use_underline">True</property>
+								      <property name="relief">GTK_RELIEF_NORMAL</property>
+								      <property name="focus_on_click">True</property>
+								      <property name="active">False</property>
+								      <property name="inconsistent">False</property>
+								      <property name="draw_indicator">True</property>
+								    </widget>
+								    <packing>
+								      <property name="padding">0</property>
+								      <property name="expand">False</property>
+								      <property name="fill">True</property>
+								    </packing>
+								  </child>
+
+								  <child>
+								    <widget class="GtkLabel" id="label10">
+								      <property name="visible">True</property>
+								      <property name="label" translatable="yes">+ 15,00 DT par réservation</property>
+								      <property name="use_underline">False</property>
+								      <property name="use_markup">False</property>
+								      <property name="justify">GTK_JUSTIFY_LEFT</property>
+								      <property name="wrap">False</property>
+								      <property name="selectable">False</property>
+								      <property name="xalign">0</property>
+								      <property name="yalign">0.5</property>
+								      <property name="xpad">0</property>
+								      <property name="ypad">0</property>
+								      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+								      <property name="width_chars">-1</property>
+								      <property name="single_line_mode">False</property>
+								      <property name="angle">0</property>
+								    </widget>
+								    <packing>
+								      <property name="padding">0</property>
+								      <property name="expand">False</property>
+								      <property name="fill">True</property>
+								    </packing>
+								  </child>
+								</widget>
+							      </child>
+							    </widget>
+							  </child>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">True</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+
+						      <child>
+							<widget class="GtkFrame" id="frame3">
+							  <property name="visible">True</property>
+							  <property name="label_xalign">0</property>
+							  <property name="label_yalign">0.5</property>
+							  <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
+
+							  <child>
+							    <widget class="GtkAlignment" id="alignment3">
+							      <property name="visible">True</property>
+							      <property name="xalign">0.5</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xscale">1</property>
+							      <property name="yscale">1</property>
+							      <property name="top_padding">6</property>
+							      <property name="bottom_padding">6</property>
+							      <property name="left_padding">8</property>
+							      <property name="right_padding">8</property>
+
+							      <child>
+								<widget class="GtkVBox" id="vbox10">
+								  <property name="visible">True</property>
+								  <property name="homogeneous">False</property>
+								  <property name="spacing">6</property>
+
+								  <child>
+								    <widget class="GtkCheckButton" id="check_bagage">
+								      <property name="visible">True</property>
+								      <property name="can_focus">True</property>
+								      <property name="label" translatable="yes">Bagage supplémentaire</property>
+								      <property name="use_underline">True</property>
+								      <property name="relief">GTK_RELIEF_NORMAL</property>
+								      <property name="focus_on_click">True</property>
+								      <property name="active">False</property>
+								      <property name="inconsistent">False</property>
+								      <property name="draw_indicator">True</property>
+								    </widget>
+								    <packing>
+								      <property name="padding">0</property>
+								      <property name="expand">False</property>
+								      <property name="fill">True</property>
+								    </packing>
+								  </child>
+
+								  <child>
+								    <widget class="GtkHBox" id="hbox7">
+								      <property name="visible">True</property>
+								      <property name="homogeneous">False</property>
+								      <property name="spacing">6</property>
+
+								      <child>
+									<widget class="GtkSpinButton" id="spin_nb_bagages">
+									  <property name="visible">True</property>
+									  <property name="can_focus">True</property>
+									  <property name="climb_rate">1</property>
+									  <property name="digits">0</property>
+									  <property name="numeric">False</property>
+									  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
+									  <property name="snap_to_ticks">False</property>
+									  <property name="wrap">False</property>
+									  <property name="adjustment">1 1 5 1 1 0</property>
+									</widget>
+									<packing>
+									  <property name="padding">0</property>
+									  <property name="expand">False</property>
+									  <property name="fill">True</property>
+									</packing>
+								      </child>
+
+								      <child>
+									<widget class="GtkLabel" id="label11">
+									  <property name="visible">True</property>
+									  <property name="label" translatable="yes">× 60,00 DT</property>
+									  <property name="use_underline">False</property>
+									  <property name="use_markup">False</property>
+									  <property name="justify">GTK_JUSTIFY_LEFT</property>
+									  <property name="wrap">False</property>
+									  <property name="selectable">False</property>
+									  <property name="xalign">0</property>
+									  <property name="yalign">0.5</property>
+									  <property name="xpad">0</property>
+									  <property name="ypad">0</property>
+									  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+									  <property name="width_chars">-1</property>
+									  <property name="single_line_mode">False</property>
+									  <property name="angle">0</property>
+									</widget>
+									<packing>
+									  <property name="padding">0</property>
+									  <property name="expand">False</property>
+									  <property name="fill">True</property>
+									</packing>
+								      </child>
+								    </widget>
+								    <packing>
+								      <property name="padding">0</property>
+								      <property name="expand">False</property>
+								      <property name="fill">True</property>
+								    </packing>
+								  </child>
+								</widget>
+							      </child>
+							    </widget>
+							  </child>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">True</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+						    </widget>
+						    <packing>
+						      <property name="padding">0</property>
+						      <property name="expand">False</property>
+						      <property name="fill">True</property>
+						    </packing>
+						  </child>
+
+						  <child>
+						    <widget class="GtkFrame" id="frame4">
+						      <property name="visible">True</property>
+						      <property name="label_xalign">0</property>
+						      <property name="label_yalign">0.5</property>
+						      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
+
+						      <child>
+							<widget class="GtkAlignment" id="alignment4">
+							  <property name="visible">True</property>
+							  <property name="xalign">0.5</property>
+							  <property name="yalign">0.5</property>
+							  <property name="xscale">1</property>
+							  <property name="yscale">1</property>
+							  <property name="top_padding">6</property>
+							  <property name="bottom_padding">6</property>
+							  <property name="left_padding">8</property>
+							  <property name="right_padding">8</property>
+
+							  <child>
+							    <widget class="GtkVBox" id="vbox11">
+							      <property name="visible">True</property>
+							      <property name="homogeneous">False</property>
+							      <property name="spacing">6</property>
+
+							      <child>
+								<widget class="GtkLabel" id="label12">
+								  <property name="visible">True</property>
+								  <property name="label" translatable="yes">&lt;b&gt;Détail du prix&lt;/b&gt;</property>
+								  <property name="use_underline">False</property>
+								  <property name="use_markup">True</property>
+								  <property name="justify">GTK_JUSTIFY_LEFT</property>
+								  <property name="wrap">False</property>
+								  <property name="selectable">False</property>
+								  <property name="xalign">0</property>
+								  <property name="yalign">0.5</property>
+								  <property name="xpad">0</property>
+								  <property name="ypad">0</property>
+								  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+								  <property name="width_chars">-1</property>
+								  <property name="single_line_mode">False</property>
+								  <property name="angle">0</property>
+								</widget>
+								<packing>
+								  <property name="padding">0</property>
+								  <property name="expand">False</property>
+								  <property name="fill">True</property>
+								</packing>
+							      </child>
+
+							      <child>
+								<widget class="GtkTable" id="table_prix">
+								  <property name="visible">True</property>
+								  <property name="n_rows">5</property>
+								  <property name="n_columns">2</property>
+								  <property name="homogeneous">False</property>
+								  <property name="row_spacing">4</property>
+								  <property name="column_spacing">10</property>
+
+								  <child>
+								    <widget class="GtkLabel" id="label13">
+								      <property name="visible">True</property>
+								      <property name="label" translatable="yes">Vol × classe  &lt;span size=&quot;small&quot; foreground=&quot;#888888&quot;&gt;tarif × coefficient × passagers&lt;/span&gt;</property>
+								      <property name="use_underline">False</property>
+								      <property name="use_markup">True</property>
+								      <property name="justify">GTK_JUSTIFY_LEFT</property>
+								      <property name="wrap">False</property>
+								      <property name="selectable">False</property>
+								      <property name="xalign">0</property>
+								      <property name="yalign">0.5</property>
+								      <property name="xpad">0</property>
+								      <property name="ypad">0</property>
+								      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+								      <property name="width_chars">-1</property>
+								      <property name="single_line_mode">False</property>
+								      <property name="angle">0</property>
+								    </widget>
+								    <packing>
+								      <property name="left_attach">0</property>
+								      <property name="right_attach">1</property>
+								      <property name="top_attach">0</property>
+								      <property name="bottom_attach">1</property>
+								      <property name="y_options"></property>
+								    </packing>
+								  </child>
+
+								  <child>
+								    <widget class="GtkLabel" id="lbl_vol_classe">
+								      <property name="visible">True</property>
+								      <property name="label" translatable="yes">0,00 DT</property>
+								      <property name="use_underline">False</property>
+								      <property name="use_markup">False</property>
+								      <property name="justify">GTK_JUSTIFY_LEFT</property>
+								      <property name="wrap">False</property>
+								      <property name="selectable">False</property>
+								      <property name="xalign">1</property>
+								      <property name="yalign">0.5</property>
+								      <property name="xpad">0</property>
+								      <property name="ypad">0</property>
+								      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+								      <property name="width_chars">-1</property>
+								      <property name="single_line_mode">False</property>
+								      <property name="angle">0</property>
+								    </widget>
+								    <packing>
+								      <property name="left_attach">1</property>
+								      <property name="right_attach">2</property>
+								      <property name="top_attach">0</property>
+								      <property name="bottom_attach">1</property>
+								      <property name="x_options">fill</property>
+								      <property name="y_options"></property>
+								    </packing>
+								  </child>
+
+								  <child>
+								    <widget class="GtkLabel" id="label14">
+								      <property name="visible">True</property>
+								      <property name="label" translatable="yes">Services  &lt;span size=&quot;small&quot; foreground=&quot;#888888&quot;&gt;repas + PMR + bagage&lt;/span&gt;</property>
+								      <property name="use_underline">False</property>
+								      <property name="use_markup">True</property>
+								      <property name="justify">GTK_JUSTIFY_LEFT</property>
+								      <property name="wrap">False</property>
+								      <property name="selectable">False</property>
+								      <property name="xalign">0</property>
+								      <property name="yalign">0.5</property>
+								      <property name="xpad">0</property>
+								      <property name="ypad">0</property>
+								      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+								      <property name="width_chars">-1</property>
+								      <property name="single_line_mode">False</property>
+								      <property name="angle">0</property>
+								    </widget>
+								    <packing>
+								      <property name="left_attach">0</property>
+								      <property name="right_attach">1</property>
+								      <property name="top_attach">1</property>
+								      <property name="bottom_attach">2</property>
+								      <property name="y_options"></property>
+								    </packing>
+								  </child>
+
+								  <child>
+								    <widget class="GtkLabel" id="lbl_services">
+								      <property name="visible">True</property>
+								      <property name="label" translatable="yes">0,00 DT</property>
+								      <property name="use_underline">False</property>
+								      <property name="use_markup">False</property>
+								      <property name="justify">GTK_JUSTIFY_LEFT</property>
+								      <property name="wrap">False</property>
+								      <property name="selectable">False</property>
+								      <property name="xalign">1</property>
+								      <property name="yalign">0.5</property>
+								      <property name="xpad">0</property>
+								      <property name="ypad">0</property>
+								      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+								      <property name="width_chars">-1</property>
+								      <property name="single_line_mode">False</property>
+								      <property name="angle">0</property>
+								    </widget>
+								    <packing>
+								      <property name="left_attach">1</property>
+								      <property name="right_attach">2</property>
+								      <property name="top_attach">1</property>
+								      <property name="bottom_attach">2</property>
+								      <property name="x_options">fill</property>
+								      <property name="y_options"></property>
+								    </packing>
+								  </child>
+
+								  <child>
+								    <widget class="GtkLabel" id="label15">
+								      <property name="visible">True</property>
+								      <property name="label" translatable="yes">Remise fidélité  &lt;span size=&quot;small&quot; foreground=&quot;#888888&quot;&gt;selon le niveau&lt;/span&gt;</property>
+								      <property name="use_underline">False</property>
+								      <property name="use_markup">True</property>
+								      <property name="justify">GTK_JUSTIFY_LEFT</property>
+								      <property name="wrap">False</property>
+								      <property name="selectable">False</property>
+								      <property name="xalign">0</property>
+								      <property name="yalign">0.5</property>
+								      <property name="xpad">0</property>
+								      <property name="ypad">0</property>
+								      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+								      <property name="width_chars">-1</property>
+								      <property name="single_line_mode">False</property>
+								      <property name="angle">0</property>
+								    </widget>
+								    <packing>
+								      <property name="left_attach">0</property>
+								      <property name="right_attach">1</property>
+								      <property name="top_attach">2</property>
+								      <property name="bottom_attach">3</property>
+								      <property name="y_options"></property>
+								    </packing>
+								  </child>
+
+								  <child>
+								    <widget class="GtkLabel" id="lbl_remise">
+								      <property name="visible">True</property>
+								      <property name="label" translatable="yes">0,00 DT</property>
+								      <property name="use_underline">False</property>
+								      <property name="use_markup">False</property>
+								      <property name="justify">GTK_JUSTIFY_LEFT</property>
+								      <property name="wrap">False</property>
+								      <property name="selectable">False</property>
+								      <property name="xalign">1</property>
+								      <property name="yalign">0.5</property>
+								      <property name="xpad">0</property>
+								      <property name="ypad">0</property>
+								      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+								      <property name="width_chars">-1</property>
+								      <property name="single_line_mode">False</property>
+								      <property name="angle">0</property>
+								    </widget>
+								    <packing>
+								      <property name="left_attach">1</property>
+								      <property name="right_attach">2</property>
+								      <property name="top_attach">2</property>
+								      <property name="bottom_attach">3</property>
+								      <property name="x_options">fill</property>
+								      <property name="y_options"></property>
+								    </packing>
+								  </child>
+
+								  <child>
+								    <widget class="GtkLabel" id="label16">
+								      <property name="visible">True</property>
+								      <property name="label" translatable="yes">&lt;b&gt;Total&lt;/b&gt;</property>
+								      <property name="use_underline">False</property>
+								      <property name="use_markup">True</property>
+								      <property name="justify">GTK_JUSTIFY_LEFT</property>
+								      <property name="wrap">False</property>
+								      <property name="selectable">False</property>
+								      <property name="xalign">0</property>
+								      <property name="yalign">0.5</property>
+								      <property name="xpad">0</property>
+								      <property name="ypad">0</property>
+								      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+								      <property name="width_chars">-1</property>
+								      <property name="single_line_mode">False</property>
+								      <property name="angle">0</property>
+								    </widget>
+								    <packing>
+								      <property name="left_attach">0</property>
+								      <property name="right_attach">1</property>
+								      <property name="top_attach">3</property>
+								      <property name="bottom_attach">4</property>
+								      <property name="y_options"></property>
+								    </packing>
+								  </child>
+
+								  <child>
+								    <widget class="GtkLabel" id="lbl_total">
+								      <property name="visible">True</property>
+								      <property name="label" translatable="yes">&lt;span size=&quot;large&quot; weight=&quot;bold&quot;&gt;0,00 DT&lt;/span&gt;</property>
+								      <property name="use_underline">False</property>
+								      <property name="use_markup">True</property>
+								      <property name="justify">GTK_JUSTIFY_LEFT</property>
+								      <property name="wrap">False</property>
+								      <property name="selectable">False</property>
+								      <property name="xalign">1</property>
+								      <property name="yalign">0.5</property>
+								      <property name="xpad">0</property>
+								      <property name="ypad">0</property>
+								      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+								      <property name="width_chars">-1</property>
+								      <property name="single_line_mode">False</property>
+								      <property name="angle">0</property>
+								    </widget>
+								    <packing>
+								      <property name="left_attach">1</property>
+								      <property name="right_attach">2</property>
+								      <property name="top_attach">3</property>
+								      <property name="bottom_attach">4</property>
+								      <property name="x_options">fill</property>
+								      <property name="y_options"></property>
+								    </packing>
+								  </child>
+
+								  <child>
+								    <widget class="GtkLabel" id="label17">
+								      <property name="visible">True</property>
+								      <property name="label" translatable="yes">Points gagnés</property>
+								      <property name="use_underline">False</property>
+								      <property name="use_markup">False</property>
+								      <property name="justify">GTK_JUSTIFY_LEFT</property>
+								      <property name="wrap">False</property>
+								      <property name="selectable">False</property>
+								      <property name="xalign">0</property>
+								      <property name="yalign">0.5</property>
+								      <property name="xpad">0</property>
+								      <property name="ypad">0</property>
+								      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+								      <property name="width_chars">-1</property>
+								      <property name="single_line_mode">False</property>
+								      <property name="angle">0</property>
+								    </widget>
+								    <packing>
+								      <property name="left_attach">0</property>
+								      <property name="right_attach">1</property>
+								      <property name="top_attach">4</property>
+								      <property name="bottom_attach">5</property>
+								      <property name="y_options"></property>
+								    </packing>
+								  </child>
+
+								  <child>
+								    <widget class="GtkLabel" id="lbl_points">
+								      <property name="visible">True</property>
+								      <property name="label" translatable="yes">0 pts</property>
+								      <property name="use_underline">False</property>
+								      <property name="use_markup">False</property>
+								      <property name="justify">GTK_JUSTIFY_LEFT</property>
+								      <property name="wrap">False</property>
+								      <property name="selectable">False</property>
+								      <property name="xalign">1</property>
+								      <property name="yalign">0.5</property>
+								      <property name="xpad">0</property>
+								      <property name="ypad">0</property>
+								      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+								      <property name="width_chars">-1</property>
+								      <property name="single_line_mode">False</property>
+								      <property name="angle">0</property>
+								    </widget>
+								    <packing>
+								      <property name="left_attach">1</property>
+								      <property name="right_attach">2</property>
+								      <property name="top_attach">4</property>
+								      <property name="bottom_attach">5</property>
+								      <property name="x_options">fill</property>
+								      <property name="y_options"></property>
+								    </packing>
+								  </child>
+								</widget>
+								<packing>
+								  <property name="padding">0</property>
+								  <property name="expand">False</property>
+								  <property name="fill">True</property>
+								</packing>
+							      </child>
+							    </widget>
+							  </child>
+							</widget>
+						      </child>
+						    </widget>
+						    <packing>
+						      <property name="padding">0</property>
+						      <property name="expand">False</property>
+						      <property name="fill">True</property>
+						    </packing>
+						  </child>
+
+						  <child>
+						    <widget class="GtkHBox" id="hbox9">
+						      <property name="visible">True</property>
+						      <property name="homogeneous">False</property>
+						      <property name="spacing">10</property>
+
+						      <child>
+							<widget class="GtkButton" id="btn_calculer">
+							  <property name="visible">True</property>
+							  <property name="can_focus">True</property>
+							  <property name="label" translatable="yes">Calculer le prix</property>
+							  <property name="use_underline">True</property>
+							  <property name="relief">GTK_RELIEF_NORMAL</property>
+							  <property name="focus_on_click">True</property>
+							  <signal name="clicked" handler="on_btn_calculer_clicked"/>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">False</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+
+						      <child>
+							<widget class="GtkLabel" id="label18">
+							  <property name="visible">True</property>
+							  <property name="label" translatable="yes">Le total est aussi recalculé automatiquement à la confirmation.</property>
+							  <property name="use_underline">False</property>
+							  <property name="use_markup">False</property>
+							  <property name="justify">GTK_JUSTIFY_LEFT</property>
+							  <property name="wrap">True</property>
+							  <property name="selectable">False</property>
+							  <property name="xalign">0</property>
+							  <property name="yalign">0.5</property>
+							  <property name="xpad">0</property>
+							  <property name="ypad">0</property>
+							  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							  <property name="width_chars">-1</property>
+							  <property name="single_line_mode">False</property>
+							  <property name="angle">0</property>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">True</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+						    </widget>
+						    <packing>
+						      <property name="padding">0</property>
+						      <property name="expand">False</property>
+						      <property name="fill">True</property>
+						    </packing>
+						  </child>
+						</widget>
+					      </child>
+					    </widget>
+					  </child>
+
+					  <child>
+					    <widget class="GtkLabel" id="frame_services_titre">
+					      <property name="visible">True</property>
+					      <property name="label" translatable="yes">&lt;b&gt;2. Services supplémentaires et prix&lt;/b&gt;</property>
+					      <property name="use_underline">False</property>
+					      <property name="use_markup">True</property>
+					      <property name="justify">GTK_JUSTIFY_LEFT</property>
+					      <property name="wrap">False</property>
+					      <property name="selectable">False</property>
+					      <property name="xalign">0</property>
+					      <property name="yalign">0.5</property>
+					      <property name="xpad">0</property>
+					      <property name="ypad">0</property>
+					      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					      <property name="width_chars">-1</property>
+					      <property name="single_line_mode">False</property>
+					      <property name="angle">0</property>
+					    </widget>
+					    <packing>
+					      <property name="type">label_item</property>
+					    </packing>
+					  </child>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkFrame" id="frame_paiement">
+					  <property name="visible">True</property>
+					  <property name="label_xalign">0</property>
+					  <property name="label_yalign">0.5</property>
+					  <property name="shadow_type">GTK_SHADOW_NONE</property>
+
+					  <child>
+					    <widget class="GtkAlignment" id="frame_paiement_al">
+					      <property name="visible">True</property>
+					      <property name="xalign">0.5</property>
+					      <property name="yalign">0.5</property>
+					      <property name="xscale">1</property>
+					      <property name="yscale">1</property>
+					      <property name="top_padding">8</property>
+					      <property name="bottom_padding">8</property>
+					      <property name="left_padding">14</property>
+					      <property name="right_padding">0</property>
+
+					      <child>
+						<widget class="GtkVBox" id="box_paiement">
+						  <property name="visible">True</property>
+						  <property name="homogeneous">False</property>
+						  <property name="spacing">10</property>
+
+						  <child>
+						    <widget class="GtkHBox" id="hbox11">
+						      <property name="visible">True</property>
+						      <property name="homogeneous">True</property>
+						      <property name="spacing">12</property>
+
+						      <child>
+							<widget class="GtkVBox" id="vbox12">
+							  <property name="visible">True</property>
+							  <property name="homogeneous">False</property>
+							  <property name="spacing">4</property>
+
+							  <child>
+							    <widget class="GtkLabel" id="label19">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes">&lt;small&gt;Mode de paiement&lt;/small&gt;</property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">True</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+
+							  <child>
+							    <widget class="GtkHBox" id="hbox10">
+							      <property name="visible">True</property>
+							      <property name="homogeneous">False</property>
+							      <property name="spacing">14</property>
+
+							      <child>
+								<widget class="GtkRadioButton" id="radio_carte">
+								  <property name="visible">True</property>
+								  <property name="can_focus">True</property>
+								  <property name="label" translatable="yes">Carte</property>
+								  <property name="use_underline">True</property>
+								  <property name="relief">GTK_RELIEF_NORMAL</property>
+								  <property name="focus_on_click">True</property>
+								  <property name="active">True</property>
+								  <property name="inconsistent">False</property>
+								  <property name="draw_indicator">True</property>
+								</widget>
+								<packing>
+								  <property name="padding">0</property>
+								  <property name="expand">False</property>
+								  <property name="fill">True</property>
+								</packing>
+							      </child>
+
+							      <child>
+								<widget class="GtkRadioButton" id="radio_especes">
+								  <property name="visible">True</property>
+								  <property name="can_focus">True</property>
+								  <property name="label" translatable="yes">Espèces</property>
+								  <property name="use_underline">True</property>
+								  <property name="relief">GTK_RELIEF_NORMAL</property>
+								  <property name="focus_on_click">True</property>
+								  <property name="active">False</property>
+								  <property name="inconsistent">False</property>
+								  <property name="draw_indicator">True</property>
+								  <property name="group">radio_carte</property>
+								</widget>
+								<packing>
+								  <property name="padding">0</property>
+								  <property name="expand">False</property>
+								  <property name="fill">True</property>
+								</packing>
+							      </child>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">True</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+
+						      <child>
+							<widget class="GtkVBox" id="vbox13">
+							  <property name="visible">True</property>
+							  <property name="homogeneous">False</property>
+							  <property name="spacing">4</property>
+
+							  <child>
+							    <widget class="GtkLabel" id="label20">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes">&lt;small&gt;Statut du paiement&lt;/small&gt;</property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">True</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+
+							  <child>
+							    <widget class="GtkComboBox" id="combo_statut_paiement">
+							      <property name="visible">True</property>
+							      <property name="items" translatable="yes">Payé
+  Remboursé
+  Remboursement partiel</property>
+							      <property name="add_tearoffs">False</property>
+							      <property name="focus_on_click">True</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">True</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+						    </widget>
+						    <packing>
+						      <property name="padding">0</property>
+						      <property name="expand">False</property>
+						      <property name="fill">True</property>
+						    </packing>
+						  </child>
+
+						  <child>
+						    <widget class="GtkHBox" id="hbox13">
+						      <property name="visible">True</property>
+						      <property name="homogeneous">True</property>
+						      <property name="spacing">12</property>
+
+						      <child>
+							<widget class="GtkVBox" id="vbox14">
+							  <property name="visible">True</property>
+							  <property name="homogeneous">False</property>
+							  <property name="spacing">4</property>
+
+							  <child>
+							    <widget class="GtkLabel" id="label21">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes">&lt;small&gt;Montant payé&lt;/small&gt;</property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">True</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+
+							  <child>
+							    <widget class="GtkEntry" id="entry_montant_paye">
+							      <property name="visible">True</property>
+							      <property name="editable">False</property>
+							      <property name="visibility">True</property>
+							      <property name="max_length">20</property>
+							      <property name="text" translatable="yes"></property>
+							      <property name="has_frame">True</property>
+							      <property name="invisible_char">•</property>
+							      <property name="activates_default">False</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">True</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+
+						      <child>
+							<widget class="GtkVBox" id="vbox15">
+							  <property name="visible">True</property>
+							  <property name="homogeneous">False</property>
+							  <property name="spacing">4</property>
+
+							  <child>
+							    <widget class="GtkLabel" id="label24">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes">&lt;small&gt;Date du paiement (jj / mm / aaaa)&lt;/small&gt;</property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">True</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+
+							  <child>
+							    <widget class="GtkHBox" id="hbox12">
+							      <property name="visible">True</property>
+							      <property name="homogeneous">False</property>
+							      <property name="spacing">4</property>
+
+							      <child>
+								<widget class="GtkSpinButton" id="spin_pai_jour">
+								  <property name="visible">True</property>
+								  <property name="can_focus">True</property>
+								  <property name="climb_rate">1</property>
+								  <property name="digits">0</property>
+								  <property name="numeric">False</property>
+								  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
+								  <property name="snap_to_ticks">False</property>
+								  <property name="wrap">False</property>
+								  <property name="adjustment">1 1 31 1 5 0</property>
+								</widget>
+								<packing>
+								  <property name="padding">0</property>
+								  <property name="expand">False</property>
+								  <property name="fill">True</property>
+								</packing>
+							      </child>
+
+							      <child>
+								<widget class="GtkLabel" id="label22">
+								  <property name="visible">True</property>
+								  <property name="label" translatable="yes">/</property>
+								  <property name="use_underline">False</property>
+								  <property name="use_markup">False</property>
+								  <property name="justify">GTK_JUSTIFY_LEFT</property>
+								  <property name="wrap">False</property>
+								  <property name="selectable">False</property>
+								  <property name="xalign">0</property>
+								  <property name="yalign">0.5</property>
+								  <property name="xpad">0</property>
+								  <property name="ypad">0</property>
+								  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+								  <property name="width_chars">-1</property>
+								  <property name="single_line_mode">False</property>
+								  <property name="angle">0</property>
+								</widget>
+								<packing>
+								  <property name="padding">0</property>
+								  <property name="expand">False</property>
+								  <property name="fill">True</property>
+								</packing>
+							      </child>
+
+							      <child>
+								<widget class="GtkSpinButton" id="spin_pai_mois">
+								  <property name="visible">True</property>
+								  <property name="can_focus">True</property>
+								  <property name="climb_rate">1</property>
+								  <property name="digits">0</property>
+								  <property name="numeric">False</property>
+								  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
+								  <property name="snap_to_ticks">False</property>
+								  <property name="wrap">False</property>
+								  <property name="adjustment">1 1 12 1 5 0</property>
+								</widget>
+								<packing>
+								  <property name="padding">0</property>
+								  <property name="expand">False</property>
+								  <property name="fill">True</property>
+								</packing>
+							      </child>
+
+							      <child>
+								<widget class="GtkLabel" id="label23">
+								  <property name="visible">True</property>
+								  <property name="label" translatable="yes">/</property>
+								  <property name="use_underline">False</property>
+								  <property name="use_markup">False</property>
+								  <property name="justify">GTK_JUSTIFY_LEFT</property>
+								  <property name="wrap">False</property>
+								  <property name="selectable">False</property>
+								  <property name="xalign">0</property>
+								  <property name="yalign">0.5</property>
+								  <property name="xpad">0</property>
+								  <property name="ypad">0</property>
+								  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+								  <property name="width_chars">-1</property>
+								  <property name="single_line_mode">False</property>
+								  <property name="angle">0</property>
+								</widget>
+								<packing>
+								  <property name="padding">0</property>
+								  <property name="expand">False</property>
+								  <property name="fill">True</property>
+								</packing>
+							      </child>
+
+							      <child>
+								<widget class="GtkSpinButton" id="spin_pai_annee">
+								  <property name="visible">True</property>
+								  <property name="can_focus">True</property>
+								  <property name="climb_rate">1</property>
+								  <property name="digits">0</property>
+								  <property name="numeric">False</property>
+								  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
+								  <property name="snap_to_ticks">False</property>
+								  <property name="wrap">False</property>
+								  <property name="adjustment">2026 2020 2100 1 10 0</property>
+								</widget>
+								<packing>
+								  <property name="padding">0</property>
+								  <property name="expand">False</property>
+								  <property name="fill">True</property>
+								</packing>
+							      </child>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">True</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+						    </widget>
+						    <packing>
+						      <property name="padding">0</property>
+						      <property name="expand">False</property>
+						      <property name="fill">True</property>
+						    </packing>
+						  </child>
+						</widget>
+					      </child>
+					    </widget>
+					  </child>
+
+					  <child>
+					    <widget class="GtkLabel" id="frame_paiement_titre">
+					      <property name="visible">True</property>
+					      <property name="label" translatable="yes">&lt;b&gt;3. Paiement&lt;/b&gt;</property>
+					      <property name="use_underline">False</property>
+					      <property name="use_markup">True</property>
+					      <property name="justify">GTK_JUSTIFY_LEFT</property>
+					      <property name="wrap">False</property>
+					      <property name="selectable">False</property>
+					      <property name="xalign">0</property>
+					      <property name="yalign">0.5</property>
+					      <property name="xpad">0</property>
+					      <property name="ypad">0</property>
+					      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					      <property name="width_chars">-1</property>
+					      <property name="single_line_mode">False</property>
+					      <property name="angle">0</property>
+					    </widget>
+					    <packing>
+					      <property name="type">label_item</property>
+					    </packing>
+					  </child>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkFrame" id="frame_statut">
+					  <property name="visible">True</property>
+					  <property name="label_xalign">0</property>
+					  <property name="label_yalign">0.5</property>
+					  <property name="shadow_type">GTK_SHADOW_NONE</property>
+
+					  <child>
+					    <widget class="GtkAlignment" id="frame_statut_al">
+					      <property name="visible">True</property>
+					      <property name="xalign">0.5</property>
+					      <property name="yalign">0.5</property>
+					      <property name="xscale">1</property>
+					      <property name="yscale">1</property>
+					      <property name="top_padding">8</property>
+					      <property name="bottom_padding">8</property>
+					      <property name="left_padding">14</property>
+					      <property name="right_padding">0</property>
+
+					      <child>
+						<widget class="GtkVBox" id="box_statut">
+						  <property name="visible">True</property>
+						  <property name="homogeneous">False</property>
+						  <property name="spacing">10</property>
+
+						  <child>
+						    <widget class="GtkHBox" id="hbox14">
+						      <property name="visible">True</property>
+						      <property name="homogeneous">True</property>
+						      <property name="spacing">12</property>
+
+						      <child>
+							<widget class="GtkVBox" id="vbox16">
+							  <property name="visible">True</property>
+							  <property name="homogeneous">False</property>
+							  <property name="spacing">4</property>
+
+							  <child>
+							    <widget class="GtkLabel" id="label25">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes">&lt;small&gt;Statut&lt;/small&gt;</property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">True</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+
+							  <child>
+							    <widget class="GtkComboBox" id="combo_statut">
+							      <property name="visible">True</property>
+							      <property name="items" translatable="yes">Confirmée
+  Annulée par le passager
+  Annulée par l'administrateur</property>
+							      <property name="add_tearoffs">False</property>
+							      <property name="focus_on_click">True</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">True</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+
+						      <child>
+							<widget class="GtkVBox" id="vbox17">
+							  <property name="visible">True</property>
+							  <property name="homogeneous">False</property>
+							  <property name="spacing">4</property>
+
+							  <child>
+							    <widget class="GtkLabel" id="label26">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes">&lt;small&gt;Date d'annulation&lt;/small&gt;</property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">True</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+
+							  <child>
+							    <widget class="GtkLabel" id="lbl_date_annulation">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes">—</property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">False</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">True</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+						    </widget>
+						    <packing>
+						      <property name="padding">0</property>
+						      <property name="expand">False</property>
+						      <property name="fill">True</property>
+						    </packing>
+						  </child>
+
+						  <child>
+						    <widget class="GtkHBox" id="hbox15">
+						      <property name="visible">True</property>
+						      <property name="homogeneous">True</property>
+						      <property name="spacing">12</property>
+
+						      <child>
+							<widget class="GtkVBox" id="vbox18">
+							  <property name="visible">True</property>
+							  <property name="homogeneous">False</property>
+							  <property name="spacing">4</property>
+
+							  <child>
+							    <widget class="GtkLabel" id="label27">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes">&lt;small&gt;Délai avant départ&lt;/small&gt;</property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">True</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+
+							  <child>
+							    <widget class="GtkLabel" id="lbl_delai">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes">—</property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">False</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">True</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+
+						      <child>
+							<widget class="GtkVBox" id="vbox19">
+							  <property name="visible">True</property>
+							  <property name="homogeneous">False</property>
+							  <property name="spacing">4</property>
+
+							  <child>
+							    <widget class="GtkLabel" id="label28">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes">&lt;small&gt;Remboursement&lt;/small&gt;</property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">True</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+
+							  <child>
+							    <widget class="GtkLabel" id="lbl_remboursement">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes">—</property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">False</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">True</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+
+						      <child>
+							<widget class="GtkVBox" id="vbox20">
+							  <property name="visible">True</property>
+							  <property name="homogeneous">False</property>
+							  <property name="spacing">4</property>
+
+							  <child>
+							    <widget class="GtkLabel" id="label29">
+							      <property name="visible">True</property>
+							      <property name="label" translatable="yes"> </property>
+							      <property name="use_underline">False</property>
+							      <property name="use_markup">False</property>
+							      <property name="justify">GTK_JUSTIFY_LEFT</property>
+							      <property name="wrap">False</property>
+							      <property name="selectable">False</property>
+							      <property name="xalign">0</property>
+							      <property name="yalign">0.5</property>
+							      <property name="xpad">0</property>
+							      <property name="ypad">0</property>
+							      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+							      <property name="width_chars">-1</property>
+							      <property name="single_line_mode">False</property>
+							      <property name="angle">0</property>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+
+							  <child>
+							    <widget class="GtkButton" id="btn_annuler_resa">
+							      <property name="visible">True</property>
+							      <property name="can_focus">True</property>
+							      <property name="label" translatable="yes">Annuler la réservation</property>
+							      <property name="use_underline">True</property>
+							      <property name="relief">GTK_RELIEF_NORMAL</property>
+							      <property name="focus_on_click">True</property>
+							      <signal name="clicked" handler="on_btn_annuler_resa_clicked"/>
+							    </widget>
+							    <packing>
+							      <property name="padding">0</property>
+							      <property name="expand">False</property>
+							      <property name="fill">True</property>
+							    </packing>
+							  </child>
+							</widget>
+							<packing>
+							  <property name="padding">0</property>
+							  <property name="expand">True</property>
+							  <property name="fill">True</property>
+							</packing>
+						      </child>
+						    </widget>
+						    <packing>
+						      <property name="padding">0</property>
+						      <property name="expand">False</property>
+						      <property name="fill">True</property>
+						    </packing>
+						  </child>
+
+						  <child>
+						    <widget class="GtkLabel" id="label30">
+						      <property name="visible">True</property>
+						      <property name="label" translatable="yes">&lt;span size=&quot;small&quot; foreground=&quot;#888888&quot;&gt;Remboursement : &amp;gt; 48 h : 100 % · 24-48 h : 50 % · &amp;lt; 24 h : 0 %&lt;/span&gt;</property>
+						      <property name="use_underline">False</property>
+						      <property name="use_markup">True</property>
+						      <property name="justify">GTK_JUSTIFY_LEFT</property>
+						      <property name="wrap">False</property>
+						      <property name="selectable">False</property>
+						      <property name="xalign">0</property>
+						      <property name="yalign">0.5</property>
+						      <property name="xpad">0</property>
+						      <property name="ypad">0</property>
+						      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+						      <property name="width_chars">-1</property>
+						      <property name="single_line_mode">False</property>
+						      <property name="angle">0</property>
+						    </widget>
+						    <packing>
+						      <property name="padding">0</property>
+						      <property name="expand">False</property>
+						      <property name="fill">True</property>
+						    </packing>
+						  </child>
+						</widget>
+					      </child>
+					    </widget>
+					  </child>
+
+					  <child>
+					    <widget class="GtkLabel" id="frame_statut_titre">
+					      <property name="visible">True</property>
+					      <property name="label" translatable="yes">&lt;b&gt;4. Statut de la réservation&lt;/b&gt;</property>
+					      <property name="use_underline">False</property>
+					      <property name="use_markup">True</property>
+					      <property name="justify">GTK_JUSTIFY_LEFT</property>
+					      <property name="wrap">False</property>
+					      <property name="selectable">False</property>
+					      <property name="xalign">0</property>
+					      <property name="yalign">0.5</property>
+					      <property name="xpad">0</property>
+					      <property name="ypad">0</property>
+					      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					      <property name="width_chars">-1</property>
+					      <property name="single_line_mode">False</property>
+					      <property name="angle">0</property>
+					    </widget>
+					    <packing>
+					      <property name="type">label_item</property>
+					    </packing>
+					  </child>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+				    </widget>
+				  </child>
+				</widget>
+			      </child>
+			    </widget>
+			  </child>
+			</widget>
+		      </child>
+		    </widget>
+		  </child>
+
+		  <child>
+		    <widget class="GtkLabel" id="frame_form_titre">
+		      <property name="visible">True</property>
+		      <property name="label" translatable="yes">&lt;b&gt;&lt;span foreground=&quot;white&quot;&gt;Formulaire réservation&lt;/span&gt;&lt;/b&gt;</property>
+		      <property name="use_underline">False</property>
+		      <property name="use_markup">True</property>
+		      <property name="justify">GTK_JUSTIFY_LEFT</property>
+		      <property name="wrap">False</property>
+		      <property name="selectable">False</property>
+		      <property name="xalign">0</property>
+		      <property name="yalign">0.5</property>
+		      <property name="xpad">0</property>
+		      <property name="ypad">0</property>
+		      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+		      <property name="width_chars">-1</property>
+		      <property name="single_line_mode">False</property>
+		      <property name="angle">0</property>
+		    </widget>
+		    <packing>
+		      <property name="type">label_item</property>
+		    </packing>
+		  </child>
+		</widget>
+		<packing>
+		  <property name="padding">0</property>
+		  <property name="expand">True</property>
+		  <property name="fill">True</property>
+		</packing>
+	      </child>
+
+	      <child>
+		<widget class="GtkFrame" id="frame_liste">
+		  <property name="visible">True</property>
+		  <property name="label_xalign">0</property>
+		  <property name="label_yalign">0.5</property>
+		  <property name="shadow_type">GTK_SHADOW_NONE</property>
+
+		  <child>
+		    <widget class="GtkViewport" id="frame_liste_fond">
+		      <property name="visible">True</property>
+		      <property name="shadow_type">GTK_SHADOW_NONE</property>
+
+		      <child>
+			<widget class="GtkAlignment" id="frame_liste_al">
+			  <property name="visible">True</property>
+			  <property name="xalign">0.5</property>
+			  <property name="yalign">0.5</property>
+			  <property name="xscale">1</property>
+			  <property name="yscale">1</property>
+			  <property name="top_padding">8</property>
+			  <property name="bottom_padding">8</property>
+			  <property name="left_padding">14</property>
+			  <property name="right_padding">0</property>
+
+			  <child>
+			    <widget class="GtkVBox" id="box_liste">
+			      <property name="visible">True</property>
+			      <property name="homogeneous">False</property>
+			      <property name="spacing">8</property>
+
+			      <child>
+				<widget class="GtkHBox" id="box_recherche">
+				  <property name="visible">True</property>
+				  <property name="homogeneous">False</property>
+				  <property name="spacing">8</property>
+
+				  <child>
+				    <widget class="GtkVBox" id="vbox21">
+				      <property name="visible">True</property>
+				      <property name="homogeneous">False</property>
+				      <property name="spacing">4</property>
+
+				      <child>
+					<widget class="GtkLabel" id="label31">
+					  <property name="visible">True</property>
+					  <property name="label" translatable="yes">&lt;small&gt;Rechercher (réf. / passager / vol)&lt;/small&gt;</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">True</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">False</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkEntry" id="entry_recherche">
+					  <property name="visible">True</property>
+					  <property name="can_focus">True</property>
+					  <property name="editable">True</property>
+					  <property name="visibility">True</property>
+					  <property name="max_length">60</property>
+					  <property name="text" translatable="yes"></property>
+					  <property name="has_frame">True</property>
+					  <property name="invisible_char">•</property>
+					  <property name="activates_default">False</property>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+				    </widget>
+				    <packing>
+				      <property name="padding">0</property>
+				      <property name="expand">True</property>
+				      <property name="fill">True</property>
+				    </packing>
+				  </child>
+
+				  <child>
+				    <widget class="GtkVBox" id="vbox22">
+				      <property name="visible">True</property>
+				      <property name="homogeneous">False</property>
+				      <property name="spacing">4</property>
+
+				      <child>
+					<widget class="GtkLabel" id="label32">
+					  <property name="visible">True</property>
+					  <property name="label" translatable="yes"> </property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">False</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">False</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkButton" id="btn_chercher">
+					  <property name="visible">True</property>
+					  <property name="can_focus">True</property>
+					  <property name="label" translatable="yes">Chercher</property>
+					  <property name="use_underline">True</property>
+					  <property name="relief">GTK_RELIEF_NORMAL</property>
+					  <property name="focus_on_click">True</property>
+					  <signal name="clicked" handler="on_btn_chercher_clicked"/>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+				    </widget>
+				    <packing>
+				      <property name="padding">0</property>
+				      <property name="expand">False</property>
+				      <property name="fill">True</property>
+				    </packing>
+				  </child>
+
+				  <child>
+				    <widget class="GtkVBox" id="vbox23">
+				      <property name="visible">True</property>
+				      <property name="homogeneous">False</property>
+				      <property name="spacing">4</property>
+
+				      <child>
+					<widget class="GtkLabel" id="label33">
+					  <property name="visible">True</property>
+					  <property name="label" translatable="yes"> </property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">False</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">False</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkButton" id="btn_reinitialiser">
+					  <property name="visible">True</property>
+					  <property name="can_focus">True</property>
+					  <property name="label" translatable="yes">Réinitialiser</property>
+					  <property name="use_underline">True</property>
+					  <property name="relief">GTK_RELIEF_NORMAL</property>
+					  <property name="focus_on_click">True</property>
+					  <signal name="clicked" handler="on_btn_reinitialiser_clicked"/>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+				    </widget>
+				    <packing>
+				      <property name="padding">0</property>
+				      <property name="expand">False</property>
+				      <property name="fill">True</property>
+				    </packing>
+				  </child>
+				</widget>
+				<packing>
+				  <property name="padding">0</property>
+				  <property name="expand">False</property>
+				  <property name="fill">True</property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkHBox" id="hbox16">
+				  <property name="visible">True</property>
+				  <property name="homogeneous">True</property>
+				  <property name="spacing">12</property>
+
+				  <child>
+				    <widget class="GtkVBox" id="vbox24">
+				      <property name="visible">True</property>
+				      <property name="homogeneous">False</property>
+				      <property name="spacing">4</property>
+
+				      <child>
+					<widget class="GtkLabel" id="label34">
+					  <property name="visible">True</property>
+					  <property name="label" translatable="yes">&lt;small&gt;Statut&lt;/small&gt;</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">True</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">False</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkComboBox" id="combo_f_statut">
+					  <property name="width_request">100</property>
+					  <property name="visible">True</property>
+					  <property name="items" translatable="yes">Tous
+  Confirmée
+  Annulée passager
+  Annulée admin</property>
+					  <property name="add_tearoffs">False</property>
+					  <property name="focus_on_click">True</property>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+				    </widget>
+				    <packing>
+				      <property name="padding">0</property>
+				      <property name="expand">True</property>
+				      <property name="fill">True</property>
+				    </packing>
+				  </child>
+
+				  <child>
+				    <widget class="GtkVBox" id="vbox25">
+				      <property name="visible">True</property>
+				      <property name="homogeneous">False</property>
+				      <property name="spacing">4</property>
+
+				      <child>
+					<widget class="GtkLabel" id="label35">
+					  <property name="visible">True</property>
+					  <property name="label" translatable="yes">&lt;small&gt;Paiement&lt;/small&gt;</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">True</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">False</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkComboBox" id="combo_f_paiement">
+					  <property name="width_request">100</property>
+					  <property name="visible">True</property>
+					  <property name="items" translatable="yes">Tous
+  Payé
+  Remboursé
+  Remb. partiel</property>
+					  <property name="add_tearoffs">False</property>
+					  <property name="focus_on_click">True</property>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+				    </widget>
+				    <packing>
+				      <property name="padding">0</property>
+				      <property name="expand">True</property>
+				      <property name="fill">True</property>
+				    </packing>
+				  </child>
+
+				  <child>
+				    <widget class="GtkVBox" id="vbox26">
+				      <property name="visible">True</property>
+				      <property name="homogeneous">False</property>
+				      <property name="spacing">4</property>
+
+				      <child>
+					<widget class="GtkLabel" id="label36">
+					  <property name="visible">True</property>
+					  <property name="label" translatable="yes">&lt;small&gt;Classe&lt;/small&gt;</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">True</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">False</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkComboBox" id="combo_f_classe">
+					  <property name="width_request">100</property>
+					  <property name="visible">True</property>
+					  <property name="items" translatable="yes">Toutes
+  Économique
+  Affaires
+  Première</property>
+					  <property name="add_tearoffs">False</property>
+					  <property name="focus_on_click">True</property>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+				    </widget>
+				    <packing>
+				      <property name="padding">0</property>
+				      <property name="expand">True</property>
+				      <property name="fill">True</property>
+				    </packing>
+				  </child>
+				</widget>
+				<packing>
+				  <property name="padding">0</property>
+				  <property name="expand">False</property>
+				  <property name="fill">True</property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkHBox" id="hbox17">
+				  <property name="visible">True</property>
+				  <property name="homogeneous">True</property>
+				  <property name="spacing">12</property>
+
+				  <child>
+				    <widget class="GtkVBox" id="vbox27">
+				      <property name="visible">True</property>
+				      <property name="homogeneous">False</property>
+				      <property name="spacing">4</property>
+
+				      <child>
+					<widget class="GtkLabel" id="label37">
+					  <property name="visible">True</property>
+					  <property name="label" translatable="yes">&lt;small&gt;Du (jj/mm/aaaa)&lt;/small&gt;</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">True</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">False</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkEntry" id="entry_f_du">
+					  <property name="visible">True</property>
+					  <property name="can_focus">True</property>
+					  <property name="editable">True</property>
+					  <property name="visibility">True</property>
+					  <property name="max_length">10</property>
+					  <property name="text" translatable="yes"></property>
+					  <property name="has_frame">True</property>
+					  <property name="invisible_char">•</property>
+					  <property name="activates_default">False</property>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+				    </widget>
+				    <packing>
+				      <property name="padding">0</property>
+				      <property name="expand">True</property>
+				      <property name="fill">True</property>
+				    </packing>
+				  </child>
+
+				  <child>
+				    <widget class="GtkVBox" id="vbox28">
+				      <property name="visible">True</property>
+				      <property name="homogeneous">False</property>
+				      <property name="spacing">4</property>
+
+				      <child>
+					<widget class="GtkLabel" id="label38">
+					  <property name="visible">True</property>
+					  <property name="label" translatable="yes">&lt;small&gt;au (jj/mm/aaaa)&lt;/small&gt;</property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">True</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">False</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkEntry" id="entry_f_au">
+					  <property name="visible">True</property>
+					  <property name="can_focus">True</property>
+					  <property name="editable">True</property>
+					  <property name="visibility">True</property>
+					  <property name="max_length">10</property>
+					  <property name="text" translatable="yes"></property>
+					  <property name="has_frame">True</property>
+					  <property name="invisible_char">•</property>
+					  <property name="activates_default">False</property>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+				    </widget>
+				    <packing>
+				      <property name="padding">0</property>
+				      <property name="expand">True</property>
+				      <property name="fill">True</property>
+				    </packing>
+				  </child>
+
+				  <child>
+				    <widget class="GtkVBox" id="vbox29">
+				      <property name="visible">True</property>
+				      <property name="homogeneous">False</property>
+				      <property name="spacing">4</property>
+
+				      <child>
+					<widget class="GtkLabel" id="label39">
+					  <property name="visible">True</property>
+					  <property name="label" translatable="yes"> </property>
+					  <property name="use_underline">False</property>
+					  <property name="use_markup">False</property>
+					  <property name="justify">GTK_JUSTIFY_LEFT</property>
+					  <property name="wrap">False</property>
+					  <property name="selectable">False</property>
+					  <property name="xalign">0</property>
+					  <property name="yalign">0.5</property>
+					  <property name="xpad">0</property>
+					  <property name="ypad">0</property>
+					  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+					  <property name="width_chars">-1</property>
+					  <property name="single_line_mode">False</property>
+					  <property name="angle">0</property>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+
+				      <child>
+					<widget class="GtkCheckButton" id="check_annulees">
+					  <property name="visible">True</property>
+					  <property name="can_focus">True</property>
+					  <property name="label" translatable="yes">Annulées uniquement</property>
+					  <property name="use_underline">True</property>
+					  <property name="relief">GTK_RELIEF_NORMAL</property>
+					  <property name="focus_on_click">True</property>
+					  <property name="active">False</property>
+					  <property name="inconsistent">False</property>
+					  <property name="draw_indicator">True</property>
+					</widget>
+					<packing>
+					  <property name="padding">0</property>
+					  <property name="expand">False</property>
+					  <property name="fill">True</property>
+					</packing>
+				      </child>
+				    </widget>
+				    <packing>
+				      <property name="padding">0</property>
+				      <property name="expand">True</property>
+				      <property name="fill">True</property>
+				    </packing>
+				  </child>
+				</widget>
+				<packing>
+				  <property name="padding">0</property>
+				  <property name="expand">False</property>
+				  <property name="fill">True</property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkHBox" id="box_tri">
+				  <property name="visible">True</property>
+				  <property name="homogeneous">False</property>
+				  <property name="spacing">8</property>
+
+				  <child>
+				    <widget class="GtkLabel" id="label40">
+				      <property name="visible">True</property>
+				      <property name="label" translatable="yes">Tri par date :</property>
+				      <property name="use_underline">False</property>
+				      <property name="use_markup">False</property>
+				      <property name="justify">GTK_JUSTIFY_LEFT</property>
+				      <property name="wrap">False</property>
+				      <property name="selectable">False</property>
+				      <property name="xalign">0</property>
+				      <property name="yalign">0.5</property>
+				      <property name="xpad">0</property>
+				      <property name="ypad">0</property>
+				      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+				      <property name="width_chars">-1</property>
+				      <property name="single_line_mode">False</property>
+				      <property name="angle">0</property>
+				    </widget>
+				    <packing>
+				      <property name="padding">0</property>
+				      <property name="expand">False</property>
+				      <property name="fill">True</property>
+				    </packing>
+				  </child>
+
+				  <child>
+				    <widget class="GtkRadioButton" id="radio_tri_asc">
+				      <property name="visible">True</property>
+				      <property name="can_focus">True</property>
+				      <property name="label" translatable="yes">Croissant</property>
+				      <property name="use_underline">True</property>
+				      <property name="relief">GTK_RELIEF_NORMAL</property>
+				      <property name="focus_on_click">True</property>
+				      <property name="active">True</property>
+				      <property name="inconsistent">False</property>
+				      <property name="draw_indicator">True</property>
+				    </widget>
+				    <packing>
+				      <property name="padding">0</property>
+				      <property name="expand">False</property>
+				      <property name="fill">True</property>
+				    </packing>
+				  </child>
+
+				  <child>
+				    <widget class="GtkRadioButton" id="radio_tri_desc">
+				      <property name="visible">True</property>
+				      <property name="can_focus">True</property>
+				      <property name="label" translatable="yes">Décroissant</property>
+				      <property name="use_underline">True</property>
+				      <property name="relief">GTK_RELIEF_NORMAL</property>
+				      <property name="focus_on_click">True</property>
+				      <property name="active">False</property>
+				      <property name="inconsistent">False</property>
+				      <property name="draw_indicator">True</property>
+				      <property name="group">radio_tri_asc</property>
+				    </widget>
+				    <packing>
+				      <property name="padding">0</property>
+				      <property name="expand">False</property>
+				      <property name="fill">True</property>
+				    </packing>
+				  </child>
+
+				  <child>
+				    <widget class="GtkButton" id="btn_trier">
+				      <property name="visible">True</property>
+				      <property name="can_focus">True</property>
+				      <property name="label" translatable="yes">Trier</property>
+				      <property name="use_underline">True</property>
+				      <property name="relief">GTK_RELIEF_NORMAL</property>
+				      <property name="focus_on_click">True</property>
+				      <signal name="clicked" handler="on_btn_trier_clicked"/>
+				    </widget>
+				    <packing>
+				      <property name="padding">0</property>
+				      <property name="expand">False</property>
+				      <property name="fill">True</property>
+				    </packing>
+				  </child>
+				</widget>
+				<packing>
+				  <property name="padding">0</property>
+				  <property name="expand">False</property>
+				  <property name="fill">True</property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkScrolledWindow" id="scroll_liste">
+				  <property name="visible">True</property>
+				  <property name="can_focus">True</property>
+				  <property name="hscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+				  <property name="vscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+				  <property name="shadow_type">GTK_SHADOW_IN</property>
+				  <property name="window_placement">GTK_CORNER_TOP_LEFT</property>
+
+				  <child>
+				    <widget class="GtkTreeView" id="treeview_reservations">
+				      <property name="visible">True</property>
+				      <property name="can_focus">True</property>
+				      <property name="headers_visible">True</property>
+				      <property name="rules_hint">True</property>
+				      <property name="reorderable">False</property>
+				      <property name="enable_search">False</property>
+				      <property name="fixed_height_mode">False</property>
+				      <property name="hover_selection">False</property>
+				      <property name="hover_expand">False</property>
+				    </widget>
+				  </child>
+				</widget>
+				<packing>
+				  <property name="padding">0</property>
+				  <property name="expand">True</property>
+				  <property name="fill">True</property>
+				</packing>
+			      </child>
+			    </widget>
+			  </child>
+			</widget>
+		      </child>
+		    </widget>
+		  </child>
+
+		  <child>
+		    <widget class="GtkLabel" id="frame_liste_titre">
+		      <property name="visible">True</property>
+		      <property name="label" translatable="yes">&lt;b&gt;&lt;span foreground=&quot;white&quot;&gt;Recherche, tri et filtre&lt;/span&gt;&lt;/b&gt;</property>
+		      <property name="use_underline">False</property>
+		      <property name="use_markup">True</property>
+		      <property name="justify">GTK_JUSTIFY_LEFT</property>
+		      <property name="wrap">False</property>
+		      <property name="selectable">False</property>
+		      <property name="xalign">0</property>
+		      <property name="yalign">0.5</property>
+		      <property name="xpad">0</property>
+		      <property name="ypad">0</property>
+		      <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
+		      <property name="width_chars">-1</property>
+		      <property name="single_line_mode">False</property>
+		      <property name="angle">0</property>
+		    </widget>
+		    <packing>
+		      <property name="type">label_item</property>
+		    </packing>
+		  </child>
+		</widget>
+		<packing>
+		  <property name="padding">0</property>
+		  <property name="expand">True</property>
+		  <property name="fill">True</property>
+		</packing>
+	      </child>
+	    </widget>
+	    <packing>
+	      <property name="padding">0</property>
+	      <property name="expand">True</property>
+	      <property name="fill">True</property>
+	    </packing>
+	  </child>
+
+	  <child>
+	    <widget class="GtkHBox" id="box_boutons">
+	      <property name="visible">True</property>
+	      <property name="homogeneous">True</property>
+	      <property name="spacing">10</property>
+
+	      <child>
+		<widget class="GtkViewport" id="viewport_btn_ajouter">
+		  <property name="visible">True</property>
+		  <property name="shadow_type">GTK_SHADOW_NONE</property>
+
+		  <child>
+		    <widget class="GtkButton" id="btn_ajouter">
+		      <property name="visible">True</property>
+		      <property name="can_focus">True</property>
+		      <property name="label" translatable="yes">Ajouter</property>
+		      <property name="use_underline">True</property>
+		      <property name="relief">GTK_RELIEF_NORMAL</property>
+		      <property name="focus_on_click">True</property>
+		      <signal name="clicked" handler="on_btn_ajouter_clicked"/>
+		    </widget>
+		  </child>
+		</widget>
+		<packing>
+		  <property name="padding">0</property>
+		  <property name="expand">True</property>
+		  <property name="fill">True</property>
+		</packing>
+	      </child>
+
+	      <child>
+		<widget class="GtkViewport" id="viewport_btn_modifier">
+		  <property name="visible">True</property>
+		  <property name="shadow_type">GTK_SHADOW_NONE</property>
+
+		  <child>
+		    <widget class="GtkButton" id="btn_modifier">
+		      <property name="visible">True</property>
+		      <property name="can_focus">True</property>
+		      <property name="label" translatable="yes">Modifier</property>
+		      <property name="use_underline">True</property>
+		      <property name="relief">GTK_RELIEF_NORMAL</property>
+		      <property name="focus_on_click">True</property>
+		      <signal name="clicked" handler="on_btn_modifier_clicked"/>
+		    </widget>
+		  </child>
+		</widget>
+		<packing>
+		  <property name="padding">0</property>
+		  <property name="expand">True</property>
+		  <property name="fill">True</property>
+		</packing>
+	      </child>
+
+	      <child>
+		<widget class="GtkViewport" id="viewport_btn_supprimer">
+		  <property name="visible">True</property>
+		  <property name="shadow_type">GTK_SHADOW_NONE</property>
+
+		  <child>
+		    <widget class="GtkButton" id="btn_supprimer">
+		      <property name="visible">True</property>
+		      <property name="can_focus">True</property>
+		      <property name="label" translatable="yes">Supprimer</property>
+		      <property name="use_underline">True</property>
+		      <property name="relief">GTK_RELIEF_NORMAL</property>
+		      <property name="focus_on_click">True</property>
+		      <signal name="clicked" handler="on_btn_supprimer_clicked"/>
+		    </widget>
+		  </child>
+		</widget>
+		<packing>
+		  <property name="padding">0</property>
+		  <property name="expand">True</property>
+		  <property name="fill">True</property>
+		</packing>
+	      </child>
+
+	      <child>
+		<widget class="GtkViewport" id="viewport_btn_vider">
+		  <property name="visible">True</property>
+		  <property name="shadow_type">GTK_SHADOW_NONE</property>
+
+		  <child>
+		    <widget class="GtkButton" id="btn_vider">
+		      <property name="visible">True</property>
+		      <property name="can_focus">True</property>
+		      <property name="label" translatable="yes">Vider les champs</property>
+		      <property name="use_underline">True</property>
+		      <property name="relief">GTK_RELIEF_NORMAL</property>
+		      <property name="focus_on_click">True</property>
+		      <signal name="clicked" handler="on_btn_vider_clicked"/>
+		    </widget>
+		  </child>
+		</widget>
+		<packing>
+		  <property name="padding">0</property>
+		  <property name="expand">True</property>
+		  <property name="fill">True</property>
+		</packing>
+	      </child>
+
+	      <child>
+		<widget class="GtkViewport" id="viewport_btn_retour">
+		  <property name="visible">True</property>
+		  <property name="shadow_type">GTK_SHADOW_NONE</property>
+
+		  <child>
+		    <widget class="GtkButton" id="btn_retour">
+		      <property name="visible">True</property>
+		      <property name="can_focus">True</property>
+		      <property name="label" translatable="yes">Retour</property>
+		      <property name="use_underline">True</property>
+		      <property name="relief">GTK_RELIEF_NORMAL</property>
+		      <property name="focus_on_click">True</property>
+		      <signal name="clicked" handler="on_btn_retour_clicked"/>
+		    </widget>
+		  </child>
+		</widget>
+		<packing>
+		  <property name="padding">0</property>
+		  <property name="expand">True</property>
+		  <property name="fill">True</property>
+		</packing>
+	      </child>
+	    </widget>
+	    <packing>
+	      <property name="padding">0</property>
+	      <property name="expand">False</property>
+	      <property name="fill">True</property>
+	    </packing>
+	  </child>
+	</widget>
+	<packing>
+	  <property name="x">0</property>
+	  <property name="y">0</property>
+	</packing>
+      </child>
+    </widget>
+  </child>
+</widget>
+
+</glade-interface>

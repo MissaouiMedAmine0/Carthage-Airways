@@ -1,0 +1,61 @@
+FENETRE ADMIN "Gestion des reservations" - fichier Glade 2
+==========================================================
+Ouvrir :   glade-2 glade/XYwinAdminReservation.glade
+           puis double-clic sur "XYwinAdminReservation" dans la fenetre Projet.
+Une seule fenetre : formulaire (zone defilante, 4 sections) a gauche,
+recherche + liste a droite, 6 boutons en bas.
+Ne pas utiliser "Construire/Generer le code" : le .glade se charge a
+l'execution avec libglade.
+Tous les IDs sont dans liste_widgets.txt.
+
+Charger en C (GTK2 + libglade)
+  GladeXML *xml = glade_xml_new("glade/XYwinAdminReservation.glade",
+                                "XYwinAdminReservation", NULL);
+  glade_xml_signal_autoconnect(xml);
+  GtkWidget *win = glade_xml_get_widget(xml, "XYwinAdminReservation");
+  gtk_widget_show_all(win);   /* la fenetre est "visible = False" dans le .glade */
+
+Compiler
+  gcc main.c -o app `pkg-config --cflags --libs gtk+-2.0 libglade-2.0` -export-dynamic
+
+A savoir
+  - Liste : treeview_reservations est vide dans le .glade (Glade 2 affiche
+    "Colonne 1..3"). Les colonnes et le GtkListStore se creent dans le code C :
+      0 reference  1 passager  2 vol  3 date_resa  4 total  5 paiement
+      6 statut     7 couleur du texte du statut (ex. "#2e8b57")
+  - Les GtkComboBox sont remplis mais aucun choix n'est pre-selectionne :
+    appeler gtk_combo_box_set_active(combo, 0) apres le chargement.
+  - Signaux : chaque bouton a "clicked" -> on_<id>_clicked
+    (ex. on_btn_ajouter_clicked). Si la fonction n'existe pas encore,
+    libglade affiche un avertissement sans bloquer : ecrivez-la, ou
+    supprimez le signal dans Glade.
+  - Dates (reservation, paiement) : 3 GtkSpinButton jour / mois / annee.
+  - Prix : "Calculer le prix" remplit lbl_vol_classe, lbl_services, lbl_remise,
+    lbl_total (markup : gtk_label_set_markup) et lbl_points.
+  - Annulation : btn_annuler_resa met combo_statut sur "Annulee par
+    l'administrateur" et remplit lbl_date_annulation, lbl_delai,
+    lbl_remboursement (> 48 h : 100 %, 24-48 h : 50 %, < 24 h : 0 %).
+
+Mise en page : libelle au-dessus de chaque champ, champs cote a cote (comme la maquette HTML).
+lbl_nom_passager et lbl_info_vol sont des lignes d'info (nom du passager / trajet du vol),
+a remplir en C apres le clic sur "Chercher" ; "—" est le texte par defaut.
+
+Pas de bouton "Afficher la liste" : le TreeView est rempli automatiquement a l'ouverture
+de la fenetre, apres chaque ajout / modification / suppression, et par "Reinitialiser".
+
+VERSION FINALE - indices des combos (identiques dans le code C, reservation.h) :
+  combo_classe            : 0 Economique, 1 Affaires, 2 Premiere
+  combo_repas             : 0 Vegetarien, 1 Halal, 2 Sans gluten, 3 Enfant, 4 Diabetique
+  combo_statut            : 0 Confirmee, 1 Annulee par le passager, 2 Annulee par l'administrateur
+  combo_statut_paiement   : 0 Paye, 1 Rembourse, 2 Remboursement partiel
+  Filtres (combo_f_*)     : indice 0 = Tous / Toutes, puis indice du combo du formulaire + 1
+                            -> en C : valeur_filtre = gtk_combo_box_get_active(f) - 1  (-1 = tous)
+  radio_carte = 0, radio_especes = 1
+
+IMAGE DE FOND
+  glade/fond_reservation.png (1400 x 860, version eclaircie de bg_interface.png) doit rester
+  DANS LE MEME DOSSIER que XYwinAdminReservation.glade (chemin relatif).
+  Structure : GtkWindow > GtkFixed "fixed_fond" > [ GtkImage "img_fond" en (0,0) ,
+              GtkVBox "box_principal" en (0,0) par-dessus ].
+  Dans Glade : cliquer sur img_fond (liste des widgets) > onglet Widget > Pixbuf pour changer l'image.
+  La fenetre est en Resizable = Non (1400 x 860) pour que l'image reste calee.
