@@ -1,0 +1,4 @@
+Silver;Ali Ben;120
+Standard;Omar Mseddi;90
+Standard;Med Missaoui;0
+Standard;saleh tarek;0

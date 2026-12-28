@@ -1,0 +1,12 @@
+INSTALLATION (l'ordre compte)
+1. Copier tout ce dossier sur la VM, ouvrir projet.glade avec Glade, puis cliquer sur "Construire".
+2. Recopier NOS fichiers src/ (main.c, callbacks.c, callbacks.h, passager.c/.h, auth.c/.h)
+   par-dessus ceux générés par Glade.
+3. Dans src/Makefile.am, ajouter à projet_SOURCES :  passager.c passager.h auth.c auth.h
+4. Depuis le dossier du projet :  ./autogen.sh && make
+5. Lancer depuis le dossier du projet (les .txt et pixmaps/ y sont) :  ./src/projet
+
+COMPTES DE TEST
+Administrateur : admin / admin123
+Personnel      : personnel / perso123   (bouton radio "Administrateur")
+Passager       : ID / téléphone         ex. 123456789 / 90100200
