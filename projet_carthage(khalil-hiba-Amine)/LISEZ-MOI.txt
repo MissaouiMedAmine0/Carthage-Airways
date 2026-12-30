@@ -1,0 +1,23 @@
+CARTHAGE AIRWAYS - projet integre (Glade 2 / GTK 2)
+
+1. Ouvrir projet.glade avec Glade 2 puis cliquer sur "Construire".
+2. Dans un terminal, depuis ce dossier :
+       chmod +x autogen.sh
+       ./autogen.sh
+       make
+3. Lancer :  ./src/projet
+
+Comptes :
+    Administrateur : admin / admin123          (bouton radio "Administrateur")
+    Personnel      : personnel / perso123      (bouton radio "Administrateur")
+    Passager       : ID / telephone, ex. 123456789 / 90100200
+
+Organisation de src/ :
+    callbacks.c        TOUS les signaux Glade (connexion, passagers, relais)
+    gestion_vols.c     module vols
+    gestion_avions.c   module avions (+ GestionAvion.c)
+    navigation.c       boutons des menus vers les modules
+    fond.c             meme image (pixmaps/fond.png) sur toutes les fenetres
+
+Nouveau signal dans Glade : Glade ajoute la fonction dans callbacks.c.
+Nouveau fichier .c : l'ajouter dans src/Makefile.am.

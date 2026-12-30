@@ -1,0 +1,5 @@
+12545 hg4 ;lhmj Embraer 150 11 2023 En_Maintenance 1 1 2026 1 1 2027 20
+;:ù55 55478 mkj Embraer 150 6 2026 En_Maintenance 1 1 2026 1 1 2027 0
+12254 21457 hkulkjom Bombardier 150 0 2020 En_Maintenance 1 1 2017 1 1 2026 50
+52 8544854 ddfbgrfn Boeing 150 0 2020 En_Maintenance 1 1 2020 1 1 2025 0
+416 232323 hkulkjom Bombardier 150 0 2020 Operationnel 1 1 2017 1 1 2026 50

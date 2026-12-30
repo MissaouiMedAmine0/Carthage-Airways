@@ -1,0 +1,14 @@
+GtkWidget* create_Login (void);
+GtkWidget* create_windowAdmin (void);
+GtkWidget* create_AdminPassager (void);
+GtkWidget* create_StatsPassagers (void);
+GtkWidget* create_CompteBloque (void);
+GtkWidget* create_windowPassager (void);
+GtkWidget* create_windowPersonnel (void);
+GtkWidget* create_window_accueil (void);
+GtkWidget* create_window_admin (void);
+GtkWidget* create_window_passager (void);
+GtkWidget* create_AdminAvion (void);
+GtkWidget* create_HistoriqueAvion (void);
+GtkWidget* create_AvionEnMaintenance (void);
+GtkWidget* create_ConsultationAvion (void);
